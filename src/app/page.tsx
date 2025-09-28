@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 
+// 페이지별 메타데이터는 클라이언트 컴포넌트에서는 직접 설정할 수 없으므로
+// layout.tsx에서 전역으로 설정했습니다.
+
 export default function Home() {
   const [letter, setLetter] = useState("");
   const [selectedDate, setSelectedDate] = useState("");
