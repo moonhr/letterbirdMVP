@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Image from "next/image";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -55,8 +56,16 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased relative min-h-screen`}
       >
+        <Image
+          alt="background"
+          src={"/background.png"}
+          width={1920}
+          height={1080}
+          className="fixed top-0 left-0 w-full h-full object-cover -z-10"
+          priority
+        />
         {children}
       </body>
     </html>

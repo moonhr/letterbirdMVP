@@ -1,58 +1,82 @@
 @import "tailwindcss";
 
 @theme {
-  --color-blur-red: rgba(252, 77, 62, 0.7);
-  --color-solid-red: rgb(252, 77, 62);
-
-  --animate-fly: fly 3s ease-in-out infinite;
-  --animate-letter-fly: letterFly 3s ease-in-out infinite;
+  --color-letterbird-red: #fc4d3e;
+  --color-letterbird-red-light: #ff6b5a;
+  --color-letterbird-red-dark: #e63946;
 }
 
-@keyframes fly {
+/* Letterbird specific styles */
+.letterbird-container {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.mailbox-shadow {
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15), 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.mailbox-3d {
+  background: linear-gradient(145deg, #fc4d3e, #e63946);
+  box-shadow: inset 8px 8px 16px rgba(0, 0, 0, 0.1),
+    inset -8px -8px 16px rgba(255, 255, 255, 0.1),
+    0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.letter-stack {
+  filter: drop-shadow(4px 4px 8px rgba(0, 0, 0, 0.15));
+}
+
+/* Animation for mailbox interaction */
+@keyframes mailbox-open {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(-45deg);
+  }
+}
+
+.mailbox-lid {
+  transform-origin: bottom;
+  transition: transform 0.3s ease-in-out;
+}
+
+.mailbox-lid.open {
+  animation: mailbox-open 0.3s ease-in-out forwards;
+}
+
+/* Heart animation for stats */
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.heart-beat {
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+/* Letter floating animation */
+@keyframes float {
   0%,
   100% {
     transform: translateY(0px) rotate(0deg);
   }
   25% {
-    transform: translateY(-20px) rotate(-5deg);
+    transform: translateY(-10px) rotate(2deg);
   }
   50% {
-    transform: translateY(-10px) rotate(0deg);
+    transform: translateY(-5px) rotate(0deg);
   }
   75% {
-    transform: translateY(-30px) rotate(5deg);
+    transform: translateY(-15px) rotate(-2deg);
   }
 }
 
-@keyframes letterFly {
-  0%,
-  100% {
-    transform: translateY(0px) translateX(0px);
-  }
-  25% {
-    transform: translateY(-15px) translateX(10px);
-  }
-  50% {
-    transform: translateY(-5px) translateX(20px);
-  }
-  75% {
-    transform: translateY(-25px) translateX(30px);
-  }
-}
-.blur-bg-only {
-  position: relative;
-  background: transparent !important;
-}
-
-.blur-bg-only::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(252, 77, 62, 0.7);
-  filter: blur(4px);
-  border-radius: inherit;
-  z-index: -1;
+.letter-float {
+  animation: float 3s ease-in-out infinite;
 }
